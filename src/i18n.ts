@@ -1,0 +1,42 @@
+/** Lightweight offline English/Tamil localization for NSN Farms ERP.
+ * Canonical business records remain language-neutral; only UI labels and locale formatting change.
+ */
+export type AppLanguage = 'en' | 'ta';
+export const LANGUAGE_STORAGE_KEY = 'nsn_farms_ui_language';
+const translations: Record<AppLanguage, Record<string, string>> = {
+  en: {
+    dashboard:'Dashboard', menu:'All Modules', transactions:'Transactions', payroll:'Payroll', loans:'Loans', crops:'Crops', ops:'Ops & AI', reports:'Reports', home:'Home', masters:'Masters', backup:'Backup & Restore',
+    language:'Language', english:'English', tamil:'தமிழ்', lock:'Lock App', allModules:'Open any area of the farm ERP from this navigation hub.',
+    dismiss:'Dismiss', farmManagement:'Farm Management & Financial ERP', localEncrypted:'Local Encrypted ERP',
+    cropExpenses:'Crop Expenses', revenue:'Revenue', expenses:'Expenses', subsidy:'Subsidy', save:'Save', cancel:'Cancel', search:'Search', date:'Date', amount:'Amount', total:'Total', net:'Net', settings:'Settings',
+  },
+  ta: {
+    dashboard:'முகப்பு பலகை', menu:'அனைத்து பகுதிகள்', transactions:'வரவு செலவு', payroll:'ஊதியம்', loans:'கடன்கள்', crops:'பயிர்கள்', ops:'செயல்பாடுகள் & AI', reports:'அறிக்கைகள்', home:'வீட்டு செலவுகள்', masters:'அடிப்படை விவரங்கள்', backup:'காப்புப்பிரதி & மீட்டமை',
+    language:'மொழி', english:'English', tamil:'தமிழ்', lock:'செயலியை பூட்டவும்', allModules:'இந்த வழிசெலுத்தல் பகுதியில் இருந்து பண்ணை ERP-யின் எந்தப் பகுதியையும் திறக்கலாம்.',
+    dismiss:'மூடுக', farmManagement:'பண்ணை மேலாண்மை மற்றும் நிதி ERP', localEncrypted:'சாதனத்தில் குறியாக்கப்பட்ட ERP',
+    cropExpenses:'பயிர் செலவுகள்', revenue:'வருவாய்', expenses:'செலவுகள்', subsidy:'மானியம்', save:'சேமிக்கவும்', cancel:'ரத்து செய்', search:'தேடுக', date:'தேதி', amount:'தொகை', total:'மொத்தம்', net:'நிகரம்', settings:'அமைப்புகள்',
+  }
+};
+export function t(key: string, language: AppLanguage): string { return translations[language][key] ?? translations.en[key] ?? key; }
+export function localeFor(language: AppLanguage): string { return language === 'ta' ? 'ta-IN' : 'en-IN'; }
+export function formatNumber(value: number, language: AppLanguage, maximumFractionDigits = 2): string {
+  return new Intl.NumberFormat(localeFor(language), { maximumFractionDigits }).format(value);
+}
+export function formatCurrency(value: number, language: AppLanguage): string {
+  return new Intl.NumberFormat(localeFor(language), { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(value);
+}
+export function formatDate(value: string | Date, language: AppLanguage): string {
+  const date = value instanceof Date ? value : new Date(`${value}T00:00:00`);
+  return new Intl.DateTimeFormat(localeFor(language), { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
+}
+
+/** Exact-match UI phrase dictionary. User-entered names, notes and transaction descriptions are never rewritten. */
+const taPhrases: Record<string,string> = {
+'Dashboard':'முகப்பு பலகை','All Modules':'அனைத்து பகுதிகள்','Transactions':'வரவு செலவு','Payroll':'ஊதியம்','Loans':'கடன்கள்','Crops':'பயிர்கள்','Ops & AI':'செயல்பாடுகள் & AI','Reports':'அறிக்கைகள்','Home':'வீட்டு செலவுகள்','Masters':'அடிப்படை விவரங்கள்','Backup & Restore':'காப்புப்பிரதி & மீட்டமை',
+'FARM OPERATIONS':'பண்ணை செயல்பாடுகள்','Farm overview':'பண்ணை கண்ணோட்டம்','A clear view of your farm’s financial and operational position.':'பண்ணையின் நிதி மற்றும் செயல்பாட்டு நிலையை ஒரே இடத்தில் காண்க.','Total revenue':'மொத்த வருவாய்','Farm expenses':'பண்ணை செலவுகள்','Labour cost':'தொழிலாளர் செலவு','Net operating result':'நிகர செயல்பாட்டு முடிவு','Farm snapshot':'பண்ணை நிலவரம்','Active Crops':'செயலில் உள்ள பயிர்கள்','Active Employees':'செயலில் உள்ள தொழிலாளர்கள்',
+'Add Home Expense':'வீட்டு செலவைச் சேர்க்கவும்','Add Schedule':'அட்டவணையைச் சேர்க்கவும்','Actions':'செயல்கள்','Action':'செயல்','Active':'செயலில்','Inactive':'செயலற்றது','Activities':'செயல்பாடுகள்','Activity':'செயல்பாடு','Activity Cost':'செயல்பாட்டு செலவு','Amount':'தொகை','Amount Repaid':'திருப்பிச் செலுத்திய தொகை','Area':'பரப்பளவு','Area (Acres)':'பரப்பளவு (ஏக்கர்)','Area Served':'பாசனம் செய்யும் பரப்பு','Assets':'சொத்துகள்','Attendance Entries':'வருகைப் பதிவுகள்','Attendance entries':'வருகைப் பதிவுகள்','Auto-Detect from Columns':'நெடுவரிசைகளிலிருந்து தானாக கண்டறி','Balance After':'பிறகான இருப்பு','Balance Sheet & Land Map':'இருப்புநிலை & நில வரைபடம்','Bank Transfer':'வங்கி பரிமாற்றம்','Batch Daily Attendance':'தினசரி குழு வருகை','Benefit':'பலன்','Block':'நிலப்பகுதி','Block Name':'நிலப்பகுதி பெயர்','Block Wise':'நிலப்பகுதி வாரியாக','Blocks & Gate Valves':'நிலப்பகுதிகள் & வால்வுகள்','Business name':'வணிகப் பெயர்','Buyer':'வாங்குபவர்','Buyer / Mandi':'வாங்குபவர் / மண்டி','Buyers Master':'வாங்குபவர் விவரங்கள்','Cash':'ரொக்கம்','Cash amount':'ரொக்கத் தொகை','Category':'வகை','Cheque':'காசோலை','Code':'குறியீடு','Collection Rate':'வசூல் விகிதம்','Confirm Passphrase':'கடவுச்சொல்லை உறுதிப்படுத்தவும்','Cost':'செலவு','Cost / Acre':'ஏக்கருக்கான செலவு','Create & Open ERP':'ERP உருவாக்கி திறக்கவும்','Create Daily-Wage Settlement':'தினக்கூலி கணக்கை உருவாக்கவும்','Create Monthly Settlement':'மாதாந்திர கணக்கை உருவாக்கவும்','Crop':'பயிர்','Crop / Cycle':'பயிர் / சாகுபடி சுழற்சி','Crop / Overhead':'பயிர் / மேல்செலவு','Crop Details':'பயிர் விவரங்கள்','Crop Filter':'பயிர் வடிகட்டி','Crops Master':'பயிர் அடிப்படை விவரங்கள்','Cultivation Activities':'சாகுபடி செயல்பாடுகள்','Date':'தேதி','Days Left':'மீதமுள்ள நாட்கள்','Deduction Mode':'பிடித்தம் முறை','Delete':'நீக்கு','Description':'விளக்கம்','Direct Cost':'நேரடி செலவு','Disbursement Date':'வழங்கிய தேதி','Disbursement Mode':'வழங்கிய முறை','Due':'நிலுவை','Employee':'பணியாளர்','Employee Advances':'பணியாளர் முன்பணம்','Employee Loans':'பணியாளர் கடன்கள்','Employees Master':'பணியாளர் விவரங்கள்','Enter Passphrase':'கடவுச்சொல்லை உள்ளிடவும்','Expenses':'செலவுகள்','Expense Breakdown by Category':'வகை வாரியான செலவுப் பிரிவு','Expense Categories Master':'செலவு வகை விவரங்கள்','Farm Expenses':'பண்ணை செலவுகள்','Fertilizer Plan':'உரத் திட்டம்','Fixed Assets':'நிலையான சொத்துகள்','From Date':'தொடக்க தேதி','Gate Valve':'கேட் வால்வு','Gate Valves':'கேட் வால்வுகள்','Gross':'மொத்தம்','Harvest Revenues':'அறுவடை வருவாய்','Home Expenses':'வீட்டு செலவுகள்','Include':'சேர்க்கவும்','Installment':'தவணை','Irrigation Details':'பாசன விவரங்கள்','Irrigation Zone':'பாசன மண்டலம்','Joining Date':'சேர்ந்த தேதி','Labour':'தொழிலாளர்','Ledger Filter':'கணக்குப் புத்தக வடிகட்டி','Liabilities & Equity':'பொறுப்புகள் & உரிமையாளர் மூலதனம்','Linked Crops':'இணைக்கப்பட்ட பயிர்கள்','Loading vault...':'பாதுகாப்புப் பெட்டகம் ஏற்றப்படுகிறது...','Location':'இடம்','Maintenance':'பராமரிப்பு','Manual Entry':'கைமுறை பதிவு','Manual Entry During Payroll':'ஊதியத்தின் போது கைமுறை பதிவு','Margin':'லாப விகிதம்','Mode':'முறை','Month (YYYY-MM)':'மாதம் (YYYY-MM)','Monthly Salary':'மாத சம்பளம்','Monthly Salary Settlement':'மாத சம்பளக் கணக்கீடு','Name':'பெயர்','Net':'நிகரம்','Net Profit':'நிகர லாபம்','Notes':'குறிப்புகள்','Open Advance':'நிலுவை முன்பணம்','Open Loan':'நிலுவைக் கடன்','Opening Balances':'தொடக்க இருப்புகள்','Operating Costs (Exp + Labour)':'செயல்பாட்டு செலவுகள் (செலவு + தொழிலாளர்)','Other Liabilities':'பிற பொறுப்புகள்','Paid':'செலுத்தப்பட்டது','Payment':'கட்டணம்','Payment Period / Mode':'கட்டண காலம் / முறை','Pending':'நிலுவையில்','Period':'காலம்','Phone':'தொலைபேசி','Revenue':'வருவாய்','Save':'சேமிக்கவும்','Cancel':'ரத்து செய்','Search':'தேடுக','Settings':'அமைப்புகள்','Status':'நிலை','Subsidy':'மானியம்','Total':'மொத்தம்','Total Expenses':'மொத்த செலவுகள்','Total Revenue':'மொத்த வருவாய்','Type':'வகை','Update':'புதுப்பிக்கவும்','View':'பார்க்க','Workers':'தொழிலாளர்கள்','Yield':'மகசூல்','Export':'ஏற்றுமதி','Import':'இறக்குமதி','Restore':'மீட்டமை','Backup':'காப்புப்பிரதி','Reports & Exports':'அறிக்கைகள் & ஏற்றுமதி','Crop-wise Performance':'பயிர் வாரியான செயல்திறன்','Block-wise Farm Performance':'நிலப்பகுதி வாரியான பண்ணை செயல்திறன்','Gate Valve-wise Irrigation & Cost Report':'வால்வு வாரியான பாசனம் & செலவு அறிக்கை','Data Integrity Check':'தரவு ஒருமைப்பாடு சரிபார்ப்பு','Data Migration (Auto-Map CSV / JSON) & Test Data':'தரவு மாற்றம் (CSV / JSON தானியங்கி இணைப்பு) & சோதனைத் தரவு'
+};
+const enPhrases: Record<string,string> = Object.fromEntries(Object.entries(taPhrases).map(([en, ta]) => [ta, en]));
+export function translateExactPhrase(value: string, language: AppLanguage): string {
+  return language === 'ta' ? (taPhrases[value] ?? value) : (enPhrases[value] ?? value);
+}
